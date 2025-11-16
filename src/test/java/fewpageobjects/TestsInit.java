@@ -2,6 +2,8 @@ package fewpageobjects;
 
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
+//import org.junit.jupiter.api.AfterAll;
+//import org.junit.jupiter.api.BeforeAll;
 import pageobject.uiobjects.example.baeldung.BaeldungSite;
 
 import static com.epam.jdi.light.driver.WebDriverFactory.close;
@@ -12,6 +14,7 @@ import static pageobject.uiobjects.example.baeldung.BaeldungSite.homePage;
 
 public interface TestsInit {
     @BeforeSuite(alwaysRun = true)
+//    @BeforeAll
     static void setUp() {
         logger.setLogLevel(STEP);
         initElements(BaeldungSite.class);
@@ -19,6 +22,7 @@ public interface TestsInit {
     }
 
     @AfterSuite(alwaysRun = true)
+//    @AfterAll
     static void teardown() {
         close();
     }

@@ -2,11 +2,13 @@ package pageobject.tests;
 
 import pageobject.TestsInit;
 import org.testng.annotations.Test;
+//import org.junit.jupiter.api.Test;
 
 import static pageobject.uiobjects.example.site.SiteJdi.*;
 import static pageobject.uiobjects.example.site.pages.HomePage.*;
 
 public class PageObjectExample implements TestsInit {
+//public class PageObjectExample extends TestsInit {
     @Test
     public void openPage() {
         homePage.open();
@@ -16,5 +18,6 @@ public class PageObjectExample implements TestsInit {
         loginButton.click();
         menuContactForm.click();
         contactPage.checkOpened();
+//        list.is().size(1);
     }
 }

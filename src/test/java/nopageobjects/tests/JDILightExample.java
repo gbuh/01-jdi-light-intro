@@ -2,6 +2,7 @@ package nopageobjects.tests;
 
 import com.epam.jdi.light.elements.composite.WebPage;
 import org.testng.annotations.Test;
+//import org.junit.jupiter.api.Test;
 import pageobject.TestsInit;
 
 import static com.epam.jdi.light.elements.composite.WebPage.getTitle;
@@ -12,6 +13,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 
 public class JDILightExample implements TestsInit {
+//public class JDILightExample extends TestsInit {
     @Test
     public void openJDITestSite() {
         openUrl("https://epam.github.io/JDI/index.html");

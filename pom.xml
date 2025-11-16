@@ -11,25 +11,40 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <aspectj.version>1.9.6</aspectj.version>
+        <aspectj.version>1.9.7</aspectj.version>
         <driver>chrome</driver>
+        <driver.remote.url/>
         <domain>https://epam.github.io/JDI/</domain>
-        <allure.testng>2.13.8</allure.testng>
+        <allure.testng>2.13.2</allure.testng>
         <allure.maven>2.10.0</allure.maven>
-        <allure.version>2.13.8</allure.version>
+        <allure.version>2.17.2</allure.version>
         <jetty.version>9.4.12.RC2</jetty.version>
         <log4j.version>2.19.0</log4j.version>
+        <!-- - - add-opens java.base/java.lang=ALL-UNNAMED is needed for JDK 16+ -->
+        <aspectj.args></aspectj.args>
     </properties>
+
+    <profiles>
+        <profile>
+            <id>ci</id>
+            <activation>
+                <activeByDefault>false</activeByDefault>
+            </activation>
+            <properties>
+                <driver.remote.url>http://localhost:4444/wd/hub</driver.remote.url>
+            </properties>
+        </profile>
+    </profiles>
 
     <dependencies>
         <!--JDI-->
         <dependency>
             <groupId>com.epam.jdi</groupId>
             <artifactId>jdi-light-html</artifactId>
-            <version>RELEASE</version>
+            <version>1.6.2</version>
         </dependency>
         <!--Allure-->
-        <dependency>
+        <!--<dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-testng</artifactId>
             <version>${allure.testng}</version>
@@ -43,13 +58,13 @@
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-java-commons</artifactId>
             <version>${allure.version}</version>
-        </dependency>
+        </dependency>-->
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
-            <version>7.5</version>
+            <version>7.8.0</version>
         </dependency>
-        <dependency>
+        <!--<dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
             <version>${log4j.version}</version>
@@ -68,7 +83,7 @@
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-1.2-api</artifactId>
             <version>${log4j.version}</version>
-        </dependency>
+        </dependency>-->
     </dependencies>
 
     <build>
@@ -89,9 +104,10 @@
                     </suiteXmlFiles>
                     <testFailureIgnore>true</testFailureIgnore>
                     <argLine>
+                        ${aspectj.args}
                         -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
                     </argLine>
-                    <properties>
+                    <!--<properties>
                         <property>
                             <name>listener</name>
                             <value>io.qameta.allure.testng.AllureTestNg</value>
@@ -102,11 +118,7 @@
                             <name>allure.results.directory</name>
                             <value>${project.build.directory}/target/allure-results</value>
                         </property>
-                        <property>
-                            <name>allure.link.issue.pattern</name>
-                            <value>https://example.org/issue/{}</value>
-                        </property>
-                    </systemProperties>
+                    </systemProperties>-->
                 </configuration>
                 <dependencies>
                     <dependency>
@@ -131,8 +143,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.1</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <source>11</source>
+                    <target>11</target>
                 </configuration>
             </plugin>
         </plugins>
@@ -149,7 +161,7 @@
     </build>
 
     <!-- Allure reporting config in parent-->
-    <reporting>
+    <!--<reporting>
         <excludeDefaults>true</excludeDefaults>
         <plugins>
             <plugin>
@@ -157,5 +169,5 @@
                 <artifactId>allure-maven</artifactId>
             </plugin>
         </plugins>
-    </reporting>
+    </reporting>-->
 </project>

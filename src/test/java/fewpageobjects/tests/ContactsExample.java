@@ -2,6 +2,7 @@ package fewpageobjects.tests;
 
 import fewpageobjects.TestsInit;
 import org.testng.annotations.Test;
+//import org.junit.jupiter.api.Test;
 import pageobject.uiobjects.example.baeldung.entities.ContactInfo;
 
 import static pageobject.uiobjects.example.baeldung.BaeldungSite.contactPage;
